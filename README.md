@@ -1,17 +1,25 @@
-Before you proceed.
+# elasticsearch-reindex-indices
 
-to generated indices.txt run this
+A bash script (`reindex.sh`) that reindexes every Elasticsearch index listed in `indices.txt` from a remote/old cluster into the local one, keeping the same index names.
 
-```
-curl -s 'http://localhost:9200/_cat/indices/?h=index' > indices.txt
-```
+## Prerequisites
 
-Add below in /etc/elasticsearch/elasticsearch.yml and restart the elasticsearch
+1. Generate the index list:
 
-```
-reindex.remote.whitelist : localhost:9200
-```
+   ```
+   curl -s 'http://localhost:9200/_cat/indices/?h=index' > indices.txt
+   ```
 
-```
-systemctl restart elasticsearch
-```
+2. Allow the remote source in `/etc/elasticsearch/elasticsearch.yml`, then restart:
+
+   ```
+   reindex.remote.whitelist: localhost:9200
+   ```
+
+   ```
+   systemctl restart elasticsearch
+   ```
+
+## Usage
+
+Review the variables at the top of `reindex.sh` (hosts, paths), then run `bash reindex.sh`.
